@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15 Days MERN Stack</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f8ff;
+      text-align: center;
+    }
+    header {
+      background: blue;
+      color: white;
+      padding: 30px;
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .intro {
+      background: linear-gradient(to right, #ffcccb, #ffe4b5, #90ee90);
+      padding: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #333;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #333;
+    }
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      background: #575757;
+    }
+    .content {
+      padding: 20px;
+      font-size: 1.2em;
+    }
+    .faculty-section {
+      margin-top: 30px;
+      padding: 20px;
+      background: #ffebcd;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+    .faculty-section input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 300px;
+      font-size: 1.1em;
+      border: 2px solid #333;
+    }
+    .faculty-section button {
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 1.1em;
+      font-weight: bold;
+      background: #4682b4;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .faculty-section button:hover {
+      background: #5a9bd4;
+    }
+    .calendar {
+      margin: 20px;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>15 DAYS MERN STACK</header>
+
+  <div class="intro">
+    <p>Learn full-stack development with MongoDB, Express, React, and Node.js.</p>
+    <p>Hands-on projects and real-world applications.</p>
+    <p>Guided by experienced faculty and mentors.</p>
+  </div>
+
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('day1')">Day 1</a>
+    <a href="#" onclick="showPage('day2')">Day 2</a>
+    <a href="#" onclick="showPage('day3')">Day 3</a>
+    <a href="#" onclick="showPage('day4')">Day 4</a>
+    <a href="#" onclick="showPage('day5')">Day 5</a>
+  </nav>
+
+  <div class="content" id="content">
+    <h2>Welcome to the MERN Stack Program</h2>
+    <p>Select a day from the toolbar to view content.</p>
+  </div>
+
+  <div class="faculty-section">
+    <h2>Faculty Enrollment</h2>
+    <div class="calendar">
+      <label>Select Date: <input type="date" id="enrollDate"></label>
+    </div>
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="age" placeholder="Enter Age">
+    <input type="text" id="designation" placeholder="Enter Designation">
+    <button onclick="enrollFaculty()">Enroll Faculty</button>
+    <button onclick="viewStatus()">View Status</button>
+    <div id="status"></div>
+  </div>
+
+<script>
+  const pages = {
+    home: "<h2>Welcome to the MERN Stack Program</h2><p>Select a day from the toolbar to view content.</p>",
+    day1: "<h2>Day 1: Introduction to MERN</h2><p>Overview of MongoDB, Express, React, and Node.js.</p>",
+    day2: "<h2>Day 2: MongoDB Basics</h2><p>Learn CRUD operations and schema design.</p>",
+    day3: "<h2>Day 3: Express Framework</h2><p>Building REST APIs with Express.</p>",
+    day4: "<h2>Day 4: React Fundamentals</h2><p>Components, state, and props in React.</p>",
+    day5: "<h2>Day 5: Node.js Essentials</h2><p>Server-side programming with Node.js.</p>"
+  };
+
+  function showPage(page) {
+    document.getElementById("content").innerHTML = pages[page];
+  }
+
+  let facultyData = {};
+
+  function enrollFaculty() {
+    const date = document.getElementById("enrollDate").value;
+    if (!date) {
+      alert("Please select a date first!");
+      return;
+    }
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const designation = document.getElementById("designation").value;
+
+    if (!name || !age || !designation) {
+      alert("Please fill all fields!");
+      return;
+    }
+
+    if (!facultyData[date]) {
+      facultyData[date] = [];
+    }
+    facultyData[date].push({ name, age, designation });
+    alert("Faculty enrolled successfully!");
+  }
+
+  function viewStatus() {
+    const date = document.getElementById("enrollDate").value;
+    if (!date) {
+      alert("Please select a date first!");
+      return;
+    }
+    const statusDiv = document.getElementById("status");
+    if (!facultyData[date] || facultyData[date].length === 0) {
+      statusDiv.innerHTML = "<p>No faculty enrolled for this date.</p>";
+      return;
+    }
+    const count = facultyData[date].length;
+    const names = facultyData[date].map(f => f.name).join(", ");
+    statusDiv.innerHTML = `<p><b>Number of faculty enrolled:</b> ${count}</p>
+                           <p><b>Names:</b> ${names}</p>`;
+  }
+</script>
+
+</body>
+</html>
